@@ -1,0 +1,3 @@
+SHELL=/bin/bash
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+0 * * * * root bash "/data/.openclaw/.jme/hourly-git-sync.sh" >> /var/log/openclaw-hourly-sync.log 2>&1
