@@ -26,6 +26,26 @@ fi
 # System cron drives the hourly volume backup.
 cron
 
+# Health/status server on $PORT (Railway healthcheckPath=/health targets it).
+# Reports 200 only when the gateway is accepting connections on 18789.
+node -e '
+const http = require("http");
+const net = require("net");
+const port = process.env.PORT || 3000;
+http.createServer((req, res) => {
+  if (req.url === "/health") {
+    const s = net.connect(18789, "127.0.0.1");
+    const done = (code, body) => { try { s.destroy(); } catch {} res.writeHead(code, {"content-type": "text/plain"}); res.end(body); };
+    s.setTimeout(3000, () => done(503, "gateway timeout"));
+    s.on("connect", () => done(200, "ok"));
+    s.on("error", () => done(503, "gateway down"));
+    return;
+  }
+  res.writeHead(200, {"content-type": "text/plain"});
+  res.end("Axis OpenClaw runtime. Gateway on :18789 (token auth). AlphaClaw UI removed 2026-07.");
+}).listen(port);
+' &
+
 # Gateway is the main process; if it dies, the container exits and
 # Railway's restart policy (ON_FAILURE) brings it back.
 exec openclaw gateway run
