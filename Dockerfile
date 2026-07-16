@@ -15,7 +15,7 @@ RUN npm install -g openclaw@${OPENCLAW_VERSION} && npm cache clean --force
 COPY hourly-sync.cron /etc/cron.d/openclaw-hourly-sync
 RUN chmod 0644 /etc/cron.d/openclaw-hourly-sync
 
-COPY entrypoint-diag.sh /entrypoint.sh
+COPY entrypoint.sh /entrypoint.sh
 RUN chmod +x /entrypoint.sh && mkdir -p /data
 
 ENV HOME=/data
