@@ -46,6 +46,11 @@ http.createServer((req, res) => {
 }).listen(port);
 ' &
 
+# Apply pending state/config migrations (safe, prompt-free). After a version
+# bump the gateway refuses to start while migrations are pending; this clears
+# them. Best-effort: a doctor failure surfaces as the gateway's own error.
+openclaw doctor --fix --non-interactive || true
+
 # Gateway is the main process; if it dies, the container exits and
 # Railway's restart policy (ON_FAILURE) brings it back.
 exec openclaw gateway run
