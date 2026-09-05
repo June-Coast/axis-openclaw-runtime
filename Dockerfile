@@ -7,7 +7,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
   && rm -rf /var/lib/apt/lists/*
 
 # Exact pin. Bump deliberately, then redeploy.
-ARG OPENCLAW_VERSION=2026.7.1
+ARG OPENCLAW_VERSION=2026.9.2
 RUN npm install -g openclaw@${OPENCLAW_VERSION} && npm cache clean --force
 
 # Hourly git backup of /data/.openclaw; the sync script lives on the volume
