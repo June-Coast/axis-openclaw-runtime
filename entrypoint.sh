@@ -23,9 +23,6 @@ if [ -f "$ENV_FILE" ]; then
   done < "$ENV_FILE"
 fi
 
-# System cron drives the hourly volume backup.
-cron
-
 # Health/status server on $PORT (Railway healthcheckPath=/health targets it).
 # Reports 200 only when the gateway is accepting connections on 18789.
 node -e '
@@ -48,9 +45,17 @@ http.createServer((req, res) => {
 
 # Apply pending state/config migrations (safe, prompt-free). After a version
 # bump the gateway refuses to start while migrations are pending; this clears
-# them. Best-effort: a doctor failure surfaces as the gateway's own error.
-openclaw doctor --fix --non-interactive || true
+# them, and on 2026.9.6+ also brings official npm plugins in line with core.
+# Best-effort: the gateway still starts (a blocked migration makes it exit 78
+# with its own repair reason), but the doctor exit code is logged, not hidden.
+doctor_status=0
+openclaw doctor --fix --non-interactive || doctor_status=$?
+echo "[entrypoint] openclaw doctor --fix exited ${doctor_status}"
+
+# System cron drives the hourly volume backup. Started after doctor so a backup
+# can never snapshot a half-migrated state directory.
+cron
 
 # Gateway is the main process; if it dies, the container exits and
-# Railway's restart policy (ON_FAILURE) brings it back.
+# Railway's restart policy (ALWAYS) brings it back.
 exec openclaw gateway run
