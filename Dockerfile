@@ -12,7 +12,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 # Exact pin. Bump deliberately, then redeploy.
 # OpenClaw's install docs call for --allow-scripts=openclaw on npm 11.16+/12
 # (Node 24.21 bundles npm 11.19): its postinstall validates the Node runtime.
-ARG OPENCLAW_VERSION=2026.9.6
+ARG OPENCLAW_VERSION=2026.9.9
 RUN npm install -g openclaw@${OPENCLAW_VERSION} --allow-scripts=openclaw && npm cache clean --force
 
 # Hourly git backup of /data/.openclaw; the sync script lives on the volume
