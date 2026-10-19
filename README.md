@@ -22,7 +22,7 @@ in July 2026. Rollback: point the Railway service source back at that repo.
 service variable of the same name as a build arg, so a service can run a newer
 OpenClaw than the repo default without a repo change:
 
-    railway variable set OPENCLAW_VERSION=2026.9.9 --service <svc> --skip-deploys
+    railway variable set OPENCLAW_VERSION=2026.10.5 --service <svc> --skip-deploys
     railway redeploy --service <svc> --from-source --yes
 
 This is how Cove (cove-cfv-2 / openclaw-railway-template) moved to 2026.9.2 on
@@ -34,7 +34,7 @@ tini/Railway own the gateway lifecycle, so OpenClaw must not try to self-update
 or manage a native service. Pair it with Railway restart policy ALWAYS so a
 clean-exit restart handoff comes back up.
 
-## Upgrade runbook (2026.9.2 -> 2026.9.6 on 2026-09-25; 2026.9.6 -> 2026.9.9 on 2026-10-08)
+## Upgrade runbook (2026.9.2 -> 2026.9.6 on 2026-09-25; 2026.9.6 -> 2026.9.9 on 2026-10-08; 2026.9.9 -> 2026.10.5 on 2026-10-19)
 
 1. Read the release notes for every version you skip, and pin any default that
    changes behavior in `openclaw.json` before the new version first boots
@@ -53,5 +53,5 @@ clean-exit restart handoff comes back up.
    `openclaw models status`, `openclaw memory status`, and
    `curl -s 127.0.0.1:18789/readyz` (the Railway `/health` shim only proves the
    port is open).
-6. Stay on stable tags. 2026.9.9 cannot open shared state already converted by
-   an October 2026.10.x beta, and downgrades are unsupported in general.
+6. Stay on stable tags (npm `latest`), never betas: database migrations are
+   one-way, and older releases refuse state written by newer ones.
