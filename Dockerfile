@@ -3,9 +3,9 @@
 # OpenClaw 2026.10.6+ requires Node 24.22.1+ on the 24 line (the October 2026
 # Node security release; older Node makes install/update refuse). 2026.9.3+ also
 # rules out Node 22.23.x, which truncates SQLite TEXT at embedded NULs.
-# 24.23.0 is the current 24 LTS and carries the 24.22.3 security fixes
-# (2026-11-10). Stay on bookworm: the volume's Python venvs were built against it.
-FROM node:24.23.0-bookworm-slim
+# Node 24.24.0 includes the December 9, 2026 security fixes.
+# Stay on bookworm for the Python virtual environments on the volume.
+FROM node:24.24.0-bookworm-slim
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
     git curl procps python3 make g++ tini cron openssh-client ca-certificates \
